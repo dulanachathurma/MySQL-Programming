@@ -1,0 +1,84 @@
+Last login: Sun Sep 21 08:57:16 on console
+dulana@DULANAs-MacBook-Air ~ % sqlsh
+zsh: command not found: sqlsh
+dulana@DULANAs-MacBook-Air ~ % mysqlsh
+MySQL Shell 9.4.0
+
+Copyright (c) 2016, 2025, Oracle and/or its affiliates.
+Oracle is a registered trademark of Oracle Corporation and/or its affiliates.
+Other names may be trademarks of their respective owners.
+
+Type '\help' or '\?' for help; '\quit' to exit.
+ MySQL  SQL > \connect root@localhost
+Creating a session to 'root@localhost'
+Fetching global names for auto-completion... Press ^C to stop.
+Your MySQL connection id is 9
+Server version: 9.4.0 MySQL Community Server - GPL
+No default schema selected; type \use <schema> to set one.
+ MySQL  localhost:3306 ssl  SQL > show database
+                               -> show databases;
+ERROR: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'database
+show databases' at line 1
+ MySQL  localhost:3306 ssl  SQL > show databases;
++--------------------+
+| Database           |
++--------------------+
+| information_schema |
+| lankadroid         |
+| mysql              |
+| performance_schema |
+| sys                |
++--------------------+
+5 rows in set (0.0044 sec)
+ MySQL  localhost:3306 ssl  SQL > use lankadroid;
+Default schema set to `lankadroid`.
+Fetching global names, object names from `lankadroid` for auto-completion... Press ^C to stop.
+ MySQL  localhost:3306 ssl  lankadroid  SQL > show tables;
++----------------------+
+| Tables_in_lankadroid |
++----------------------+
+| Student              |
+| student_marks        |
++----------------------+
+2 rows in set (0.0031 sec)
+ MySQL  localhost:3306 ssl  lankadroid  SQL > desc student;
++--------------+-------------+------+-----+---------+----------------+
+| Field        | Type        | Null | Key | Default | Extra          |
++--------------+-------------+------+-----+---------+----------------+
+| student_id   | int         | NO   | PRI | NULL    | auto_increment |
+| student_name | varchar(15) | NO   |     | NULL    |                |
+| mobile_no    | varchar(10) | YES  |     | NULL    |                |
++--------------+-------------+------+-----+---------+----------------+
+3 rows in set (0.0069 sec)
+ MySQL  localhost:3306 ssl  lankadroid  SQL > desc student_marks;
++------------+------------+------+-----+---------+-------+
+| Field      | Type       | Null | Key | Default | Extra |
++------------+------------+------+-----+---------+-------+
+| student_id | int        | NO   | PRI | NULL    |       |
+| subject_id | varchar(6) | NO   | PRI | NULL    |       |
+| marks      | int        | NO   |     | NULL    |       |
++------------+------------+------+-----+---------+-------+
+3 rows in set (0.0040 sec)
+ MySQL  localhost:3306 ssl  lankadroid  SQL > select student_name from student;
++--------------+
+| student_name |
++--------------+
+| kamal        |
+| Amal         |
++--------------+
+2 rows in set (0.0080 sec)
+ MySQL  localhost:3306 ssl  lankadroid  SQL > select student_name,mobile_no,student_id from student;
++--------------+------------+------------+
+| student_name | mobile_no  | student_id |
++--------------+------------+------------+
+| kamal        | 0711134549 |          2 |
+| Amal         | 0718967009 |          3 |
++--------------+------------+------------+
+2 rows in set (0.0018 sec)
+ MySQL  localhost:3306 ssl  lankadroid  SQL > select * from student;
++------------+--------------+------------+
+| student_id | student_name | mobile_no  |
++------------+--------------+------------+
+|          2 | kamal        | 0711134549 |
+|          3 | Amal         | 0718967009 |
++------------+--------------+------------+
