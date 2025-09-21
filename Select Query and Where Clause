@@ -1,0 +1,179 @@
+ MySQL  localhost:3306 ssl  lankadroid  SQL > CREATE TABLE student2 (
+                                           ->     student_id INT(5) NOT NULL AUTO_INCREMENT,
+                                           ->     student_name VARCHAR(15) NOT NULL,
+                                           ->     student_marks INT(5),
+                                           ->     PRIMARY KEY (student_id)
+                                           -> );
+Query OK, 0 rows affected, 2 warnings (0.0076 sec)
+Warning (code 1681): Integer display width is deprecated and will be removed in a future release.
+Warning (code 1681): Integer display width is deprecated and will be removed in a future release.
+ MySQL  localhost:3306 ssl  lankadroid  SQL > show tables;
++----------------------+
+| Tables_in_lankadroid |
++----------------------+
+| Student              |
+| student1             |
+| student2             |
+| student_marks        |
++----------------------+
+4 rows in set (0.0033 sec)
+ MySQL  localhost:3306 ssl  lankadroid  SQL > insert into student2(student_name,student_marks)
+                                           -> values('Amal',75);
+Query OK, 1 row affected (0.0052 sec)
+ MySQL  localhost:3306 ssl  lankadroid  SQL > values('Sahan',65);
+ERROR: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '('Sahan',65)' at line 1
+ MySQL  localhost:3306 ssl  lankadroid  SQL > desc student2;
++---------------+-------------+------+-----+---------+----------------+
+| Field         | Type        | Null | Key | Default | Extra          |
++---------------+-------------+------+-----+---------+----------------+
+| student_id    | int         | NO   | PRI | NULL    | auto_increment |
+| student_name  | varchar(15) | NO   |     | NULL    |                |
+| student_marks | int         | YES  |     | NULL    |                |
++---------------+-------------+------+-----+---------+----------------+
+3 rows in set (0.0089 sec)
+ MySQL  localhost:3306 ssl  lankadroid  SQL > describe student2;
++---------------+-------------+------+-----+---------+----------------+
+| Field         | Type        | Null | Key | Default | Extra          |
++---------------+-------------+------+-----+---------+----------------+
+| student_id    | int         | NO   | PRI | NULL    | auto_increment |
+| student_name  | varchar(15) | NO   |     | NULL    |                |
+| student_marks | int         | YES  |     | NULL    |                |
++---------------+-------------+------+-----+---------+----------------+
+3 rows in set (0.0036 sec)
+ MySQL  localhost:3306 ssl  lankadroid  SQL > show student2 table;
+ERROR: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'student2 table' at line 1
+ MySQL  localhost:3306 ssl  lankadroid  SQL > select * from student2;
++------------+--------------+---------------+
+| student_id | student_name | student_marks |
++------------+--------------+---------------+
+|          1 | Amal         |            75 |
++------------+--------------+---------------+
+1 row in set (0.0011 sec)
+ MySQL  localhost:3306 ssl  lankadroid  SQL > insert into student2(student_name,student_marks)
+                                           ->                                            -> values(‘Sahanl’,65);
+ERROR: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '-> values(‘Sahanl’,65)' at line 2
+ MySQL  localhost:3306 ssl  lankadroid  SQL > insert into student2(student_name,student_marks)
+                                           ->                                            -> values(‘Sahan’,65);
+ERROR: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '-> values(‘Sahan’,65)' at line 2
+ MySQL  localhost:3306 ssl  lankadroid  SQL > insert into student2(student_name,student_marks)
+                                           -> values(‘Sahan’,65);                                      values(‘Sahan’,65);
+ERROR: 1054 (42S22): Unknown column '‘Sahan’' in 'field list'
+ MySQL  localhost:3306 ssl ... SQL > values(‘Sahan’,65);
+ERROR: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '(‘Sahan’,65)' at line 1
+ MySQL  localhost:3306 ssl ... SQL > insert into student2(student_name,student_marks)
+                                  -> values('Sahan',55);
+Query OK, 1 row affected (0.0027 sec)
+ MySQL  localhost:3306 ssl  lankadroid  SQL > insert into student2(student_name,student_marks)
+                                           -> values('Ruwan',65);
+Query OK, 1 row affected (0.0023 sec)
+ MySQL  localhost:3306 ssl  lankadroid  SQL > insert into student2(student_name,student_marks)
+                                           -> values('Nirosha',85);
+Query OK, 1 row affected (0.0024 sec)
+ MySQL  localhost:3306 ssl  lankadroid  SQL > insert into student2(student_name,student_marks)
+                                           -> values('Dinakshie',45);
+Query OK, 1 row affected (0.0024 sec)
+ MySQL  localhost:3306 ssl  lankadroid  SQL > insert into student2(student_name,student_marks)
+                                           -> values('Saranga',90);
+Query OK, 1 row affected (0.0023 sec)
+ MySQL  localhost:3306 ssl  lankadroid  SQL > insert into student2(student_name,student_marks)
+                                           -> values('Sajitha',90);
+Query OK, 1 row affected (0.0023 sec)
+ MySQL  localhost:3306 ssl  lankadroid  SQL > insert into student2(student_name,student_marks)
+                                           -> values('Ranjan',68);
+Query OK, 1 row affected (0.0024 sec)
+ MySQL  localhost:3306 ssl  lankadroid  SQL > insert into student2(student_name,student_marks)
+                                           -> values('Hasitha',70);
+Query OK, 1 row affected (0.0018 sec)
+ MySQL  localhost:3306 ssl  lankadroid  SQL > insert into student2(student_name,student_marks)
+                                           -> values('Micheli',35);
+Query OK, 1 row affected (0.0021 sec)
+ MySQL  localhost:3306 ssl  lankadroid  SQL > DESC student2;
++---------------+-------------+------+-----+---------+----------------+
+| Field         | Type        | Null | Key | Default | Extra          |
++---------------+-------------+------+-----+---------+----------------+
+| student_id    | int         | NO   | PRI | NULL    | auto_increment |
+| student_name  | varchar(15) | NO   |     | NULL    |                |
+| student_marks | int         | YES  |     | NULL    |                |
++---------------+-------------+------+-----+---------+----------------+
+3 rows in set (0.0026 sec)
+ MySQL  localhost:3306 ssl  lankadroid  SQL > select * from student2;
++------------+--------------+---------------+
+| student_id | student_name | student_marks |
++------------+--------------+---------------+
+|          1 | Amal         |            75 |
+|          2 | Sahan        |            55 |
+|          3 | Ruwan        |            65 |
+|          4 | Nirosha      |            85 |
+|          5 | Dinakshie    |            45 |
+|          6 | Saranga      |            90 |
+|          7 | Sajitha      |            90 |
+|          8 | Ranjan       |            68 |
+|          9 | Hasitha      |            70 |
+|         10 | Micheli      |            35 |
++------------+--------------+---------------+
+10 rows in set (0.0010 sec)
+ MySQL  localhost:3306 ssl  lankadroid  SQL > select student_id,student_marks Where student_id=2;
+ERROR: 1054 (42S22): Unknown column 'student_id' in 'field list'
+ MySQL  localhost:3306 ssl  lankadroid  SQL > select * from student_marks Where marks>50;
+Empty set (0.0042 sec)
+ MySQL  localhost:3306 ssl  lankadroid  SQL > select * from student2  Where student_marks>50;
++------------+--------------+---------------+
+| student_id | student_name | student_marks |
++------------+--------------+---------------+
+|          1 | Amal         |            75 |
+|          2 | Sahan        |            55 |
+|          3 | Ruwan        |            65 |
+|          4 | Nirosha      |            85 |
+|          6 | Saranga      |            90 |
+|          7 | Sajitha      |            90 |
+|          8 | Ranjan       |            68 |
+|          9 | Hasitha      |            70 |
++------------+--------------+---------------+
+8 rows in set (0.0013 sec)
+ MySQL  localhost:3306 ssl  lankadroid  SQL > select * from student2  Where student_marks<50;
++------------+--------------+---------------+
+| student_id | student_name | student_marks |
++------------+--------------+---------------+
+|          5 | Dinakshie    |            45 |
+|         10 | Micheli      |            35 |
++------------+--------------+---------------+
+2 rows in set (0.0013 sec)
+ MySQL  localhost:3306 ssl  lankadroid  SQL > select * from student2  Where (student_id='2' AND student_marks>50) OR(student_id='10'AND student_marks<50);
++------------+--------------+---------------+
+| student_id | student_name | student_marks |
++------------+--------------+---------------+
+|          2 | Sahan        |            55 |
+|         10 | Micheli      |            35 |
++------------+--------------+---------------+
+2 rows in set (0.0048 sec)
+ MySQL  localhost:3306 ssl  lankadroid  SQL > select * from student2 where 2<=student_id<=8;
++------------+--------------+---------------+
+| student_id | student_name | student_marks |
++------------+--------------+---------------+
+|          1 | Amal         |            75 |
+|          2 | Sahan        |            55 |
+|          3 | Ruwan        |            65 |
+|          4 | Nirosha      |            85 |
+|          5 | Dinakshie    |            45 |
+|          6 | Saranga      |            90 |
+|          7 | Sajitha      |            90 |
+|          8 | Ranjan       |            68 |
+|          9 | Hasitha      |            70 |
+|         10 | Micheli      |            35 |
++------------+--------------+---------------+
+10 rows in set (0.0013 sec)
+ MySQL  localhost:3306 ssl  lankadroid  SQL > select * from student2 where student_marks>=45;
++------------+--------------+---------------+
+| student_id | student_name | student_marks |
++------------+--------------+---------------+
+|          1 | Amal         |            75 |
+|          2 | Sahan        |            55 |
+|          3 | Ruwan        |            65 |
+|          4 | Nirosha      |            85 |
+|          5 | Dinakshie    |            45 |
+|          6 | Saranga      |            90 |
+|          7 | Sajitha      |            90 |
+|          8 | Ranjan       |            68 |
+|          9 | Hasitha      |            70 |
++------------+--------------+---------------+
+9 rows in set (0.0011 sec)
