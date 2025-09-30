@@ -1,0 +1,77 @@
+Last login: Tue Sep 30 17:42:31 on ttys000
+dulana@DULANAs-MacBook-Air ~ % mysqlsh
+MySQL Shell 9.4.0
+
+Copyright (c) 2016, 2025, Oracle and/or its affiliates.
+Oracle is a registered trademark of Oracle Corporation and/or its affiliates.
+Other names may be trademarks of their respective owners.
+
+Type '\help' or '\?' for help; '\quit' to exit.
+ MySQL  SQL > \connect root@localhost
+Creating a session to 'root@localhost'
+Fetching global names for auto-completion... Press ^C to stop.
+Your MySQL connection id is 12
+Server version: 9.4.0 MySQL Community Server - GPL
+No default schema selected; type \use <schema> to set one.
+ MySQL  localhost:3306 ssl  SQL > show databases;
++--------------------+
+| Database           |
++--------------------+
+| dulana             |
+| information_schema |
+| lankadroid         |
+| mysql              |
+| performance_schema |
+| sys                |
++--------------------+
+6 rows in set (0.0020 sec)
+ MySQL  localhost:3306 ssl  SQL > use dulana;
+Default schema set to `dulana`.
+Fetching global names, object names from `dulana` for auto-completion... Press ^C to stop.
+ MySQL  localhost:3306 ssl  dulana  SQL > show tables;
++------------------+
+| Tables_in_dulana |
++------------------+
+| studenta         |
+| studentb         |
+| studentc         |
++------------------+
+3 rows in set (0.0023 sec)
+ MySQL  localhost:3306 ssl  dulana  SQL > select*from studenta;
++------------+-----------+
+| student_id | name      |
++------------+-----------+
+|          1 | Dinakshie |
+|          2 | Saranga   |
+|          3 | Sajitha   |
++------------+-----------+
+3 rows in set (0.0017 sec)
+ MySQL  localhost:3306 ssl  dulana  SQL > select*from studentb;
++------------+---------------+--------+-----------+
+| student_id | average_marks | school | name      |
++------------+---------------+--------+-----------+
+|          1 |            85 | RCC    | Dinakshie |
+|          2 |            70 | BCC    | Saranga   |
+|          3 |            90 | RVC    | Sajitha   |
++------------+---------------+--------+-----------+
+3 rows in set (0.0015 sec)
+ MySQL  localhost:3306 ssl  dulana  SQL > select*from studentc;
++------------+--------------+--------+
+| student_id | NIC          | gender |
++------------+--------------+--------+
+|          1 | 200070602030 | Female |
+|          2 | 200070602345 | male   |
+|          3 | 200067890799 | male   |
++------------+--------------+--------+
+3 rows in set (0.0012 sec)
+ MySQL  localhost:3306 ssl  dulana  SQL > 
+ MySQL  localhost:3306 ssl  dulana  SQL > select a.student_id,a.name,b.average_marks,b.school,c.gender,c.NIC from studenta a inner join studentb b on a.student_id=b.student_id inner join studentc c on a.student_id=c.student_id;
++------------+-----------+---------------+--------+--------+--------------+
+| student_id | name      | average_marks | school | gender | NIC          |
++------------+-----------+---------------+--------+--------+--------------+
+|          1 | Dinakshie |            85 | RCC    | Female | 200070602030 |
+|          2 | Saranga   |            70 | BCC    | male   | 200070602345 |
+|          3 | Sajitha   |            90 | RVC    | male   | 200067890799 |
++------------+-----------+---------------+--------+--------+--------------+
+3 rows in set (0.0014 sec)
+ MySQL  localhost:3306 ssl  dulana  SQL > 
